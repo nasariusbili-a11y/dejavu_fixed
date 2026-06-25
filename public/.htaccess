@@ -1,0 +1,67 @@
+<IfModule mod_rewrite.c>
+
+    RewriteEngine On
+
+    # =====================================================
+    # BASE PROJECT
+    # =====================================================
+
+    RewriteBase /dejavu-fixed/public/
+
+    # =====================================================
+    # JIKA FILE ATAU FOLDER ADA,
+    # JANGAN DIREWRITE
+    # =====================================================
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # =====================================================
+    # MVC ROUTING
+    # =====================================================
+
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+</IfModule>
+
+# =====================================================
+# NONAKTIFKAN DIRECTORY LISTING
+# =====================================================
+
+Options -Indexes
+
+# =====================================================
+# PROTEKSI FILE SENSITIF
+# =====================================================
+
+<FilesMatch "^(config\.php|composer\.json|composer\.lock|\.env)$">
+    Require all denied
+</FilesMatch>
+
+# =====================================================
+# PROTEKSI FILE HTACCESS
+# =====================================================
+
+<Files ".htaccess">
+    Require all denied
+</Files>
+
+# =====================================================
+# CACHE FILE STATIS
+# =====================================================
+
+<IfModule mod_expires.c>
+
+    ExpiresActive On
+
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+
+</IfModule>

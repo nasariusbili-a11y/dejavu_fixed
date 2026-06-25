@@ -1,0 +1,101 @@
+/* =========================
+   GLOBAL STYLE
+========================= */
+body {
+    background: #f5f6fa;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #2f3640;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    border: none;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+/* =========================
+   BUTTON
+========================= */
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+}
+
+/* =========================
+   TABLE
+========================= */
+.table {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table th {
+    background: #f1f2f6;
+    font-weight: bold;
+}
+
+.table td, .table th {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* =========================
+   HERO BANNER
+========================= */
+.hero-banner {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   DASHBOARD CARD
+========================= */
+.dashboard-card {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* =========================
+   IMAGE
+========================= */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   UTILITIES (tambahan)
+========================= */
+.text-center {
+    text-align: center;
+}
+
+.shadow-sm {
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.rounded {
+    border-radius: 10px;
+}
